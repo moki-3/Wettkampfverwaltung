@@ -1126,7 +1126,7 @@ public class WettkampfManager extends Application {
         reset02.setOnAction(actionEvent -> {
             resetOaseiKomi02();
             isFesthalter02 = false;
-            osae_komi02.setText(isFesthalter02 ? "Toketa [J]" : "Osae-komi [J]");
+            osae_komi02.setText("Osae-komi [J]");
         });
 
         lowerFighter.getChildren().addAll(daten02, points02l, controls02, osae_komi02, reset02);
