@@ -2151,11 +2151,6 @@ public class WettkampfManager extends Application {
             }
         });
 
-
-
-
-
-
         VBox root = new VBox(20, box01, box02, box03, submit, info);
 
 
