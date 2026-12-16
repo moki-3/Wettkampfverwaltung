@@ -1,36 +1,28 @@
 package org.example.wettkampfverwaltung;
 
-/*
-
-Hier werden Vereine Verwaltet, sie haben einen Namen und Punkte, die bei 0 beginnen
-
- */
-
-
+/** Ein Verein mit seinen Punkten. */
 public class Verein {
-    private String name;
+    public static final String NO_CLUB = "Kein Verein";
+
+    private final String name;
     private int points = 0;
-    public boolean showPoints = true;
-    public boolean currentlyEdited = false;
+    private boolean showPoints = true; // auf der Anzeigetafel sichtbar
 
-    public void setShowPoints(boolean showPoints) {
-        this.showPoints = showPoints;
+    public Verein(String name) {
+        this.name = name;
     }
 
-    public boolean getShowPoints() {
-        return showPoints;
+    public static boolean isNoClub(String name) {
+        return NO_CLUB.equalsIgnoreCase(name);
     }
 
-    public void setPoints(int points) {
-        this.points = points;
+    /** "Kein Verein" ist nur ein Platzhalter und wird nirgends mit Punkten angezeigt. */
+    public boolean isPlaceholder() {
+        return isNoClub(name);
     }
 
-    public boolean isCurrentlyEdited() {
-        return currentlyEdited;
-    }
-
-    public void setCurrentlyEdited(boolean currentlyEdited) {
-        this.currentlyEdited = currentlyEdited;
+    public void increasePoints(int amount) {
+        points += amount;
     }
 
     public String getName() {
@@ -41,11 +33,15 @@ public class Verein {
         return points;
     }
 
-    public void increasePoints(int amount){
-        points += amount;
+    public void setPoints(int points) {
+        this.points = points;
     }
 
-    public Verein(String name) {
-        this.name = name;
+    public boolean isShowPoints() {
+        return showPoints;
+    }
+
+    public void setShowPoints(boolean showPoints) {
+        this.showPoints = showPoints;
     }
 }

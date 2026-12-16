@@ -1,221 +1,82 @@
 package org.example.wettkampfverwaltung;
 
-/*
-
-Hier werden Paare von Kämpfern verarbeitet, also jeder einzelne Kampf.
-
- */
-
+/** Ein Kampf: zwei Kämpfer*innen, ihre Wertungen und das Ergebnis. */
 public class FighterPair {
-    private String name01;
-    private String verein01;
-    private String name02;
-    private String verein02;
-    private String altersKlasse;
-    private String gewichtsKlasse;
+    public static final String NO_NAME_WHITE = "Weiß";
+    public static final String NO_NAME_BLUE = "Blau";
 
-    private String winner = "nicht gesetzt"; //"untentschieden", wenn unentschieden
-    private String winnerVerein = "nicht gesetzt";
+    private final Fighter white;
+    private final Fighter blue;
+    private final String ageClass;
+    private final String weightClass;
 
-    private boolean done = false; // boolean, um dann styleklassen gut zuzuteilen. Wichtig immer index der liste der fighterPairs speichern und über den index drauf zugreifen
+    private final FighterScore whiteScore = new FighterScore();
+    private final FighterScore blueScore = new FighterScore();
 
-    private int ippon01 = 0;
-    private int waza_ari01 = 0;
-    private int yuko01 = 0;
-    private int shido01 = 0;
-    private boolean hansoku_make01 = false;
+    private FightResult result = FightResult.OPEN;
+    private boolean done = false; // kann nicht mehr ausgewählt werden
 
-    public void incIppon01() {
-        if(ippon01 + 1 == 1) ippon01++;
-        else System.out.println("Ippon01 konnte nicht erhöht werden");
+    public FighterPair(Fighter white, Fighter blue, String ageClass, String weightClass) {
+        this.white = white;
+        this.blue = blue;
+        this.ageClass = ageClass;
+        this.weightClass = weightClass;
     }
-    public void decIppon01() {
-        if(ippon01 - 1 == 0) ippon01--;
+
+    public static FighterPair noName(String ageClass) {
+        return new FighterPair(
+                new Fighter(NO_NAME_WHITE, Verein.NO_CLUB),
+                new Fighter(NO_NAME_BLUE, Verein.NO_CLUB),
+                ageClass, "Keine Gewichtsklasse");
     }
-    public void incWaza_ari01(){
-        if(waza_ari01 + 1 <= 2) waza_ari01++;
+
+    public Fighter fighter(Side side) {
+        return side == Side.WHITE ? white : blue;
     }
-    public void decWaza_ari01(){
-        if(waza_ari01 - 1 >= 0) waza_ari01--;
+
+    public FighterScore score(Side side) {
+        return side == Side.WHITE ? whiteScore : blueScore;
     }
-    public void incYuko01(){
-        yuko01++;
-    }
-    public void decYuko01(){
-        if(yuko01 - 1 >= 0){
-            yuko01--;
+
+    /** Ergebnis nach aktuellem Stand. Hansoku-make zählt vor den Punkten. */
+    public FightResult evaluate() {
+        for (Side side : Side.values()) {
+            if (score(side).isHansokuMake()) return FightResult.winFor(side.opponent());
         }
-    }
-    public void incShido01(){
-        shido01++;
-        if(shido01 >= 3){
-            shido01 = 3;
-            hansoku_make01 = true;
-        }
-    }
-    public void decShido01(){
-        if(shido01 - 1 >= 0){
-            shido01--;
-        }
+        int comparison = Integer.compare(whiteScore.total(), blueScore.total());
+        if (comparison == 0) return FightResult.DRAW;
+        return FightResult.winFor(comparison > 0 ? Side.WHITE : Side.BLUE);
     }
 
-
-    private int ippon02 = 0;
-    private int waza_ari02 = 0;
-    private int yuko02 = 0;
-    private int shido02 = 0;
-    private boolean hansoku_make02 = false;
-
-    public void incIppon02() {
-        if(ippon02 + 1 == 1) ippon02++;
-    }
-    public void decIppon02() {
-        if(ippon02 - 1 == 0) ippon02--;
-    }
-    public void incWaza_ari02(){
-        if(waza_ari02 + 1 <= 2) waza_ari02++;
-    }
-    public void decWaza_ari02(){
-        if(waza_ari02 - 1 >= 0) waza_ari02--;
-    }
-    public void incYuko02(){
-        yuko02++;
-    }
-    public void decYuko02(){
-        if(yuko02 - 1 >= 0){
-            yuko02--;
-        }
-    }
-    public void incShido02(){
-        shido02++;
-        if(shido02 >= 3){
-            shido02 = 3;
-            hansoku_make02 = true;
-        }
-    }
-    public void decShido02(){
-        if(shido02 - 1 >= 0) {
-            shido02--;
-        }
+    public boolean hasWinningScore() {
+        return whiteScore.isWinning() || blueScore.isWinning();
     }
 
-    public String getName01() {
-        return name01;
+    /** Legt das Ergebnis fest und schließt den Kampf ab. */
+    public void finish(FightResult result) {
+        this.result = result;
+        this.done = true;
     }
 
-    public String getVerein01() {
-        return verein01;
+    /** Sperrt den Kampf ohne Ergebnis, weil diese Seite disqualifiziert ist. */
+    public void disqualify(Side side) {
+        score(side).giveHansokuMake();
+        done = true;
     }
 
-    public String getName02() {
-        return name02;
+    public FightResult getResult() {
+        return result;
     }
-
-    public String getVerein02() {
-        return verein02;
-    }
-
-    public String getAltersKlasse() {
-        return altersKlasse;
-    }
-
-    public String getGewichtsKlasse() {
-        return gewichtsKlasse;
-    }
-
 
     public boolean isDone() {
         return done;
     }
 
-    public void setDone(boolean done) {
-        this.done = done;
+    public String getAgeClass() {
+        return ageClass;
     }
 
-    public String getWinnerVerein() {
-        return winnerVerein;
-    }
-
-    public void setWinnerVerein(String winnerVerein) {
-        this.winnerVerein = winnerVerein;
-    }
-
-    public String getWinner() {
-        return winner;
-    }
-
-    public void setWinner(String winner) {
-        this.winner = winner;
-    }
-
-
-
-    public FighterPair(String name01, String verein01, String name02, String verein02, String altersKlasse, String gewichtsKlasse) {
-        this.name01 = name01;
-        this.verein01 = verein01;
-        this.name02 = name02;
-        this.verein02 = verein02;
-        this.altersKlasse = altersKlasse;
-        this.gewichtsKlasse = gewichtsKlasse;
-    }
-
-    @Override
-    public String toString(){
-        return "\nFighter01 = " + getName01() + "\nVerein01 = " + getVerein01() +
-                "\nFighter02 = " + getName02() + "\nVerein02 = " + getVerein02() +
-                "\nAltersklasse = " + getAltersKlasse() +
-                "\nGewichtsklasse = " + getGewichtsKlasse();
-    }
-
-
-
-
-    public int getIppon01() {
-        return ippon01;
-    }
-
-    public int getWaza_ari01() {
-        return waza_ari01;
-    }
-
-    public int getYuko01() {
-        return yuko01;
-    }
-
-    public int getShido01() {
-        return shido01;
-    }
-
-    public int getIppon02() {
-        return ippon02;
-    }
-
-    public int getWaza_ari02() {
-        return waza_ari02;
-    }
-
-    public int getYuko02() {
-        return yuko02;
-    }
-
-    public int getShido02() {
-        return shido02;
-    }
-
-    public boolean isHansoku_make01() {
-        return hansoku_make01;
-    }
-
-    public boolean isHansoku_make02() {
-        return hansoku_make02;
-    }
-
-    public void setHansoku_make01(boolean hansoku_make01) {
-        this.hansoku_make01 = hansoku_make01;
-    }
-
-    public void setHansoku_make02(boolean hansoku_make02) {
-        this.hansoku_make02 = hansoku_make02;
+    public String getWeightClass() {
+        return weightClass;
     }
 }
-

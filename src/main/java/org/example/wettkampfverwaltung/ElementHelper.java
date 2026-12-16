@@ -2,50 +2,60 @@ package org.example.wettkampfverwaltung;
 
 import javafx.animation.ScaleTransition;
 import javafx.scene.Cursor;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.util.Duration;
 
-public class ElementHelper {
+import java.util.Objects;
 
-    public Button hoverButton_small(String name, String cssClassesSeperatedByComma){
-        Button tmp = new Button(name);
-        tmp.setCursor(Cursor.HAND);
-
-        tmp.setOnMouseEntered(e -> {
-            ScaleTransition scaleUp = new ScaleTransition(Duration.millis(220), tmp);
-            scaleUp.setToX(1.1);
-            scaleUp.setToY(1.1);
-            scaleUp.play();
-        });
-
-        tmp.setOnMouseExited(e -> {
-            ScaleTransition scaleDown = new ScaleTransition(Duration.millis(200), tmp);
-            scaleDown.setToX(1.0);
-            scaleDown.setToY(1.0);
-            scaleDown.play();
-            //tmp.setCursor(Cursor.DEFAULT);
-        });
-
-        if(cssClassesSeperatedByComma != null){
-            String[] classes = cssClassesSeperatedByComma.split(",");
-            for (int i = 0; i < classes.length; i++) {
-                tmp.getStyleClass().add(classes[i]);
-            }
-        }
-
-
-        return tmp;
+/** Kleine Helfer zum Erstellen von Elementen, die in mehreren Ansichten vorkommen. */
+public final class ElementHelper {
+    private ElementHelper() {
     }
 
-    public Button fullscreenButton(String name){
-        Button tmp = hoverButton_small(name, "mv-fullscreen");
-        tmp.setFocusTraversable(false);
-        return tmp;
+    public static Label label(String text, String... styleClasses) {
+        Label label = new Label(text);
+        label.getStyleClass().addAll(styleClasses);
+        return label;
     }
 
-    public Button leftControlButton(String name){
-        Button tmp = hoverButton_small(name, "open-mv");
-        tmp.setFocusTraversable(false);
-        return tmp;
+    public static Button button(String text, Runnable action, String... styleClasses) {
+        Button button = new Button(text);
+        button.getStyleClass().addAll(styleClasses);
+        button.setOnAction(event -> action.run());
+        return button;
+    }
+
+    /** Button der linken Leiste: wächst beim Darüberfahren und bekommt nie den Tastaturfokus. */
+    public static Button sidebarButton(String text, Runnable action, String... styleClasses) {
+        Button button = button(text, action, styleClasses);
+        button.setCursor(Cursor.HAND);
+        button.setFocusTraversable(false); // sonst löst die Leertaste den Button statt Hajime aus
+        scaleOnHover(button, 1.1);
+        return button;
+    }
+
+    public static void scaleOnHover(Node node, double scale) {
+        node.setOnMouseEntered(event -> scaleTo(node, scale, 220));
+        node.setOnMouseExited(event -> scaleTo(node, 1.0, 200));
+    }
+
+    private static void scaleTo(Node node, double scale, double millis) {
+        ScaleTransition transition = new ScaleTransition(Duration.millis(millis), node);
+        transition.setToX(scale);
+        transition.setToY(scale);
+        transition.play();
+    }
+
+    /** CSS-Klasse für den Hintergrund einer Seite. */
+    public static String background(Side side) {
+        return side == Side.WHITE ? "background-white" : "background-blue";
+    }
+
+    public static void addStylesheet(Scene scene, String fileName) {
+        scene.getStylesheets().add(Objects.requireNonNull(
+                ElementHelper.class.getResource("/stylesheets/" + fileName)).toExternalForm());
     }
 }

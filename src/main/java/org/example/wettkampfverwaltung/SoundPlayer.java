@@ -1,26 +1,26 @@
 package org.example.wettkampfverwaltung;
 
-import javax.sound.sampled.*;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineEvent;
 import java.io.BufferedInputStream;
-import java.io.InputStream;
+import java.util.Objects;
 
-public class SoundPlayer {
-    public void playEndFight() {
-        try {
-            InputStream is = getClass().getResourceAsStream("/sounds/sound.wav");
-            BufferedInputStream bis = new BufferedInputStream(is);
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(bis);
+public final class SoundPlayer {
+    private SoundPlayer() {
+    }
+
+    /** Spielt den Ton zum Kampfende. Ein Fehler darf den Kampf nicht stören und wird nur gemeldet. */
+    public static void playEndFight() {
+        try (AudioInputStream audio = AudioSystem.getAudioInputStream(new BufferedInputStream(
+                Objects.requireNonNull(SoundPlayer.class.getResourceAsStream("/sounds/sound.wav"))))) {
             Clip clip = AudioSystem.getClip();
-            clip.open(audioStream);
-            clip.start();
-            System.out.println("Sound abgespielt");
-
             clip.addLineListener(event -> {
-                if (event.getType() == LineEvent.Type.STOP) {
-                    clip.close();
-                }
+                if (event.getType() == LineEvent.Type.STOP) clip.close();
             });
-
+            clip.open(audio);
+            clip.start();
         } catch (Exception e) {
             System.err.println("Sound konnte nicht abgespielt werden: " + e.getMessage());
         }
