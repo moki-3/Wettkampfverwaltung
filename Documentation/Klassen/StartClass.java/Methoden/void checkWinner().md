@@ -1,2 +1,0 @@
-
-checkt wer gewonnen hat
