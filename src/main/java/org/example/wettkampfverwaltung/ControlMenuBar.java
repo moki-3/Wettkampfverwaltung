@@ -27,6 +27,7 @@ public class ControlMenuBar extends MenuBar {
 
     public ControlMenuBar(Handler handler) {
         this.handler = handler;
+        setUseSystemMenuBar(true);
 
         Menu datei = new Menu("Datei");
         datei.getItems().addAll(item("Liste importieren", handler::importList),
