@@ -1,5 +1,2 @@
-Hier werde ich für die Zukunft Dokumentieren, was ich mache. Ich starte damit aber erst nach >40h programmieren hahahah 
 # Was macht das Program?
-
-# Klassen
-[[StartClass]]
+Mit J-ON Combat (aka Wettkampfverwaltung) kann man Judo Wettkämpfe verwalten. Primär ist das Program für die 1. Wiener Schülerliga von ZenShinDo, aber in Zukunft soll das Programm auch für andere Wettkämpfe verwendbar sein

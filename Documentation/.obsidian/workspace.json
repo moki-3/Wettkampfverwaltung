@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Klassen/Klasse.md",
+                "file": "Documentation.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Klasse"
+              "title": "Documentation"
             }
           }
         ]
@@ -96,7 +96,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Klassen/Klasse.md",
+                "file": "Documentation.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -169,7 +169,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -184,8 +185,8 @@
   },
   "active": "0f37519c04557e9d",
   "lastOpenFiles": [
-    "Documentation.md",
     "Klassen/Klasse.md",
+    "Documentation.md",
     "Klassen/StartClass.java/Variablen/boolean hasCheckWinnerAlreadyBeenCalled.md",
     "Klassen/StartClass.java/Methoden/void play().md",
     "Klassen/StartClass.java/Methoden/void highlightWinner().md",
