@@ -168,6 +168,7 @@ public class WettkampfManager extends Application {
 
     /*
     * Für Sidebar und Menubar
+    * Stellt Methoden zu Verfügung
     * */
     private class ControlHandler implements ControlSidebar.Handler, ControlMenuBar.Handler {
         @Override
@@ -191,12 +192,6 @@ public class WettkampfManager extends Application {
         public void importList() {
             // TODO
             System.out.println("Import list");
-        }
-
-        @Override
-        public void openViewStage() {
-            // TODO
-            System.out.println("Open view stage");
         }
 
         @Override

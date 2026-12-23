@@ -18,7 +18,7 @@ public class ControlMenuBar extends MenuBar {
 
         void importList(); // TODO: Implementieren
 
-        void openViewStage(); // TODO: Implementieren
+        void openScoreboard();
 
         void fullScreenViewStage(); // TODO: Implementieren
     }
@@ -41,7 +41,7 @@ public class ControlMenuBar extends MenuBar {
 
         Menu viewStage = new Menu("ViewStage");
         viewStage.getItems().addAll(
-                item("ViewStage einblenden", handler::openViewStage),
+                item("ViewStage einblenden", handler::openScoreboard),
                 item("ViewStage Vollbild", handler::fullScreenViewStage)
         );
 
