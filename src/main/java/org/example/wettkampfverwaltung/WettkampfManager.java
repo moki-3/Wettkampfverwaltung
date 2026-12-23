@@ -48,13 +48,20 @@ public class WettkampfManager extends Application {
     private void startCompetition(List<FighterPair> fights) {
         wettkampf = new Wettkampf(fights);
         scoreboard = new ManageView();
-        sidebar = new ControlSidebar(wettkampf, scoreboard, new SidebarHandler());
+
+
+        ControlHandler handler = new ControlHandler();
+        sidebar = new ControlSidebar(wettkampf, scoreboard, handler);
         controlRoot.setLeft(sidebar);
+        controlRoot.setTop(new ControlMenuBar(handler));
 
         controlStage.setOnCloseRequest(event -> Platform.exit()); // schließt auch die Anzeigetafel
         controlStage.setTitle("Wettkampfverwaltung");
         controlStage.setMinWidth(900);
         controlStage.setMinHeight(550);
+
+
+
         chooseNextFight();
     }
 
@@ -159,7 +166,10 @@ public class WettkampfManager extends Application {
         }
     }
 
-    private class SidebarHandler implements ControlSidebar.Handler {
+    /*
+    * Für Sidebar und Menubar
+    * */
+    private class ControlHandler implements ControlSidebar.Handler, ControlMenuBar.Handler {
         @Override
         public void openScoreboard() {
             scoreboard.open();
@@ -169,6 +179,30 @@ public class WettkampfManager extends Application {
         public void insertFight() {
             if (choosingFight) controlRoot.setCenter(new InsertFightPane(
                     wettkampf.getFights(), WettkampfManager.this::addFight));
+        }
+
+        @Override
+        public void exportList() {
+            // TODO
+            System.out.println("Export list");
+        }
+
+        @Override
+        public void importList() {
+            // TODO
+            System.out.println("Import list");
+        }
+
+        @Override
+        public void openViewStage() {
+            // TODO
+            System.out.println("Open view stage");
+        }
+
+        @Override
+        public void fullScreenViewStage() {
+            // TODO
+            System.out.println("Full screen view stage");
         }
 
         @Override
