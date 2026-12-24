@@ -14,6 +14,8 @@ public class ControlMenuBar extends MenuBar {
     public interface Handler{
         void insertFight();
 
+        void insertNoNameFight();
+
         void exportList(); // TODO: Implementieren
 
         void importList(); // TODO: Implementieren
@@ -36,7 +38,8 @@ public class ControlMenuBar extends MenuBar {
 
         Menu kampf = new Menu("Kampf");
         kampf.getItems().addAll(
-                item("Kampf einfügen", handler::insertFight)
+                item("Kampf einfügen", handler::insertFight),
+                item("No Name Kampf einfügen",  handler::insertNoNameFight)
         );
 
         Menu viewStage = new Menu("ViewStage");
