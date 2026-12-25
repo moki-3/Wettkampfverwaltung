@@ -6,6 +6,9 @@ package org.example.wettkampfverwaltung;
 *
 * */
 
+import javafx.beans.binding.BooleanBinding;
+import javafx.beans.property.ReadOnlyBooleanProperty;
+import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
@@ -27,6 +30,10 @@ public class ControlMenuBar extends MenuBar {
 
     private final Handler handler;
 
+    private final CheckMenuItem showViewStage = new CheckMenuItem("ViewStage einblenden");
+    private final CheckMenuItem fullScreenViewStage = new CheckMenuItem("ViewStage Vollbild");
+    private BooleanBinding fullScreenActive;
+
     public ControlMenuBar(Handler handler) {
         this.handler = handler;
         setUseSystemMenuBar(true);
@@ -41,13 +48,22 @@ public class ControlMenuBar extends MenuBar {
                 item("No Name Kampf einfügen",  handler::insertNoNameFight)
         );
 
+        showViewStage.setOnAction(event -> handler.openScoreboard());
+                fullScreenViewStage.setOnAction(event -> handler.fullScreenViewStage());
         Menu viewStage = new Menu("ViewStage");
         viewStage.getItems().addAll(
-                item("ViewStage einblenden", handler::openScoreboard),
-                item("ViewStage Vollbild", handler::fullScreenViewStage)
+            showViewStage, fullScreenViewStage
         );
 
         getMenus().addAll(datei, kampf, viewStage);
+    }
+
+    public void watchViewStage(ReadOnlyBooleanProperty showing, ReadOnlyBooleanProperty fullscreen){
+        fullScreenActive = showing.and(fullscreen);
+        showing.addListener((obs, old, now) -> showViewStage.setSelected(now));
+        fullScreenActive.addListener((obs, old, now) -> fullScreenViewStage.setSelected(fullScreenActive.get()));
+        showViewStage.setSelected(showing.get());
+        fullScreenViewStage.setSelected(fullScreenActive.get());
     }
 
     private static MenuItem item(String name, Runnable action) {

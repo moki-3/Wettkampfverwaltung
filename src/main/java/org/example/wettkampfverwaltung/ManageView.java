@@ -1,6 +1,7 @@
 package org.example.wettkampfverwaltung;
 
 import javafx.beans.binding.StringExpression;
+import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -171,5 +172,14 @@ public class ManageView {
 
     private static String highlightClass(Side side) {
         return side == Side.WHITE ? "hightlight-White-Box" : "hightlight-Blue-Box";
+    }
+
+    /* Booleans, damit der Text in der Menubar richtig angezeigt wird */
+    public ReadOnlyBooleanProperty showingProperty(){
+        return stage.showingProperty();
+    }
+
+    public ReadOnlyBooleanProperty fullscreenProperty(){
+        return stage.fullScreenProperty();
     }
 }

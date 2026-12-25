@@ -3,6 +3,7 @@ package org.example.wettkampfverwaltung;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
+import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextInputControl;
@@ -51,7 +52,9 @@ public class WettkampfManager extends Application {
         ControlHandler handler = new ControlHandler();
         sidebar = new ControlSidebar(wettkampf, handler);
         controlRoot.setLeft(sidebar);
-        controlRoot.setTop(new ControlMenuBar(handler));
+        ControlMenuBar menuBar = new ControlMenuBar(handler);
+        menuBar.watchViewStage(scoreboard.showingProperty(), scoreboard.fullscreenProperty());
+        controlRoot.setTop(menuBar);
 
         controlStage.setOnCloseRequest(event -> Platform.exit()); // schließt auch die Anzeigetafel
         controlStage.setTitle("Wettkampfverwaltung");
