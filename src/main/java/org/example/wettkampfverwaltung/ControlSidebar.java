@@ -17,65 +17,41 @@ import java.util.Set;
 public class ControlSidebar extends VBox {
 
     public interface Handler {
-        void openScoreboard();
-
-        void insertFight();
-
-        void insertNoNameFight();
-
         void selectFight(FighterPair fight);
     }
 
     private final Wettkampf wettkampf;
-    private final ManageView scoreboard;
+
     private final Handler handler;
 
-    private final Button fullscreen;
+
     private final VBox clubBox = new VBox(20);
     private final VBox fightBox = new VBox();
     private final Set<Verein> editedClubs = new HashSet<>();
 
-    public ControlSidebar(Wettkampf wettkampf, ManageView scoreboard, Handler handler) {
+    public ControlSidebar(Wettkampf wettkampf, Handler handler) {
         super(20);
         this.wettkampf = wettkampf;
-        this.scoreboard = scoreboard;
+
         this.handler = handler;
         getStyleClass().add("background-ddd");
 
-        fullscreen = ElementHelper.sidebarButton("", this::toggleFullscreen, "mv-fullscreen");
-        HBox fullscreenBox = new HBox(20,
-                ElementHelper.label("viewStage Vollbildmodus", "mv-fullscreen-label"), fullscreen);
-        fullscreenBox.setAlignment(Pos.CENTER);
-        Button open = ElementHelper.sidebarButton("ViewStage öffnen", () -> {
-            handler.openScoreboard();
-            updateFullscreenText();
-        }, "open-mv");
-        Button insert = ElementHelper.sidebarButton("Kampf einfügen", handler::insertFight, "open-mv");
-        Button insertNoName = ElementHelper.sidebarButton(
-                "No-Name Kampf einfügen", handler::insertNoNameFight, "open-mv");
+
+
 
         ScrollPane fightList = new ScrollPane(fightBox);
         fightList.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
         fightList.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         fightList.getStyleClass().add("background-ddd");
 
-        getChildren().addAll(fullscreenBox, open, insert, insertNoName, clubBox, fightList);
-        setMargin(fullscreenBox, new Insets(10, 10, 0, 20));
-        for (Node button : new Node[]{open, insert, insertNoName}) setMargin(button, new Insets(0, 10, 0, 20));
+        getChildren().addAll(clubBox, fightList);
         setMargin(clubBox, new Insets(10, 10, 10, 20));
-
-        updateFullscreenText();
         updateClubs();
     }
 
-    private void toggleFullscreen() {
-        if (scoreboard.toggleFullscreen()) updateFullscreenText();
-        else fullscreen.setText("ViewStage ist nicht sichtbar");
-    }
 
-    private void updateFullscreenText() {
-        fullscreen.setText(scoreboard.isFullscreen() ? "On" : "Off");
-    }
+
+
 
     // ---------- Vereine ----------
 

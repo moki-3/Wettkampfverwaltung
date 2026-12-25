@@ -51,7 +51,7 @@ public class WettkampfManager extends Application {
 
 
         ControlHandler handler = new ControlHandler();
-        sidebar = new ControlSidebar(wettkampf, scoreboard, handler);
+        sidebar = new ControlSidebar(wettkampf, handler);
         controlRoot.setLeft(sidebar);
         controlRoot.setTop(new ControlMenuBar(handler));
 
