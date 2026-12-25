@@ -16,15 +16,6 @@
     -fx-background-color: #efefef;
 }
 
-.mv-fullscreen{
-    -fx-pref-width: 50px;
-    -fx-pref-height: 20px;
-    -fx-font-size: 15px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-background-color: #f2c261;
-}
-
 .edit-verein-buttons{
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
@@ -41,19 +32,6 @@
 
 .background-blue{
     -fx-background-color: blue;
-}
-
-.mv-fullscreen-label{
-    -fx-font-size: 15px;
-}
-
-.open-mv{
-    -fx-pref-width: 230px;
-    -fx-pref-height: 20px;
-    -fx-font-size: 15px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-background-color: #f2c261;
 }
 
 .background-ddd {

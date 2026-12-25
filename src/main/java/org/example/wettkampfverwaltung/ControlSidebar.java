@@ -13,7 +13,7 @@ import javafx.scene.layout.VBox;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Linke Leiste des Steuerungsfensters: Anzeigetafel, Vereinspunkte und Kampfliste. */
+/** Linke Leiste des Steuerungsfensters: Vereinspunkte und Kampfliste. */
 public class ControlSidebar extends VBox {
 
     public interface Handler {
@@ -21,9 +21,7 @@ public class ControlSidebar extends VBox {
     }
 
     private final Wettkampf wettkampf;
-
     private final Handler handler;
-
 
     private final VBox clubBox = new VBox(20);
     private final VBox fightBox = new VBox();
@@ -32,12 +30,8 @@ public class ControlSidebar extends VBox {
     public ControlSidebar(Wettkampf wettkampf, Handler handler) {
         super(20);
         this.wettkampf = wettkampf;
-
         this.handler = handler;
         getStyleClass().add("background-ddd");
-
-
-
 
         ScrollPane fightList = new ScrollPane(fightBox);
         fightList.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
@@ -48,10 +42,6 @@ public class ControlSidebar extends VBox {
         setMargin(clubBox, new Insets(10, 10, 10, 20));
         updateClubs();
     }
-
-
-
-
 
     // ---------- Vereine ----------
 

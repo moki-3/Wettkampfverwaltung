@@ -48,8 +48,6 @@ public class WettkampfManager extends Application {
     private void startCompetition(List<FighterPair> fights) {
         wettkampf = new Wettkampf(fights);
         scoreboard = new ManageView();
-
-
         ControlHandler handler = new ControlHandler();
         sidebar = new ControlSidebar(wettkampf, handler);
         controlRoot.setLeft(sidebar);
@@ -59,9 +57,6 @@ public class WettkampfManager extends Application {
         controlStage.setTitle("Wettkampfverwaltung");
         controlStage.setMinWidth(900);
         controlStage.setMinHeight(550);
-
-
-
         chooseNextFight();
     }
 
