@@ -35,11 +35,12 @@ public class ManageView {
 
     // ---------- Fenster ----------
 
+    /** Öffnet die Anzeigetafel, oder schließt sie, wenn sie schon offen ist. */
     public void toggle() {
-        if(stage.isShowing()){
-            stage.setFullScreen(false);
+        if (stage.isShowing()) {
+            stage.setFullScreen(false); // sonst bleibt auf macOS ein leerer Vollbild-Bereich
             stage.hide();
-        }else {
+        } else {
             stage.show();
         }
     }
@@ -53,6 +54,16 @@ public class ManageView {
         if (!stage.isShowing()) return false;
         stage.setFullScreen(!stage.isFullScreen());
         return true;
+    }
+
+    /** Ob das Fenster offen ist, für die Häkchen in der Menüleiste. */
+    public ReadOnlyBooleanProperty showingProperty() {
+        return stage.showingProperty();
+    }
+
+    /** Ob das Fenster im Vollbild ist, für die Häkchen in der Menüleiste. */
+    public ReadOnlyBooleanProperty fullscreenProperty() {
+        return stage.fullScreenProperty();
     }
 
     // ---------- Laufender Kampf ----------
@@ -177,14 +188,5 @@ public class ManageView {
 
     private static String highlightClass(Side side) {
         return side == Side.WHITE ? "hightlight-White-Box" : "hightlight-Blue-Box";
-    }
-
-    /* Booleans, damit der Text in der Menubar richtig angezeigt wird */
-    public ReadOnlyBooleanProperty showingProperty(){
-        return stage.showingProperty();
-    }
-
-    public ReadOnlyBooleanProperty fullscreenProperty(){
-        return stage.fullScreenProperty();
     }
 }

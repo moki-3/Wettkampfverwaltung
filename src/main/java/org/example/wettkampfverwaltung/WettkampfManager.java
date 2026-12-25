@@ -164,13 +164,10 @@ public class WettkampfManager extends Application {
         }
     }
 
-    /*
-    * Für Sidebar und Menubar
-    * Stellt Methoden zu Verfügung
-    * */
+    /** Führt aus, was in der Sidebar und in der Menüleiste ausgelöst wird. */
     private class ControlHandler implements ControlSidebar.Handler, ControlMenuBar.Handler {
         @Override
-        public void toggleScoreBoard() {
+        public void toggleScoreboard() {
             scoreboard.toggle();
         }
 
