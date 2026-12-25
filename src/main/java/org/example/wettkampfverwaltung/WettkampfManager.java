@@ -196,8 +196,7 @@ public class WettkampfManager extends Application {
 
         @Override
         public void fullScreenViewStage() {
-            // TODO
-            System.out.println("Full screen view stage");
+            scoreboard.toggleFullscreen();
         }
 
         @Override

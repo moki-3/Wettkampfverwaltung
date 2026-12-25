@@ -35,7 +35,6 @@ public class ControlMenuBar extends MenuBar {
         datei.getItems().addAll(item("Liste importieren", handler::importList),
                 item("Liste exportieren", handler::exportList));
 
-
         Menu kampf = new Menu("Kampf");
         kampf.getItems().addAll(
                 item("Kampf einfügen", handler::insertFight),
@@ -51,9 +50,9 @@ public class ControlMenuBar extends MenuBar {
         getMenus().addAll(datei, kampf, viewStage);
     }
 
-    private static MenuItem item(String name, Runnable handler) {
+    private static MenuItem item(String name, Runnable action) {
         MenuItem item = new MenuItem(name);
-        item.setOnAction(event -> handler.run());
+        item.setOnAction(event -> action.run());
         return item;
     }
 }
