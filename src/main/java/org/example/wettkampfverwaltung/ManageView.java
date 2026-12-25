@@ -35,8 +35,13 @@ public class ManageView {
 
     // ---------- Fenster ----------
 
-    public void open() {
-        stage.show();
+    public void toggle() {
+        if(stage.isShowing()){
+            stage.setFullScreen(false);
+            stage.hide();
+        }else {
+            stage.show();
+        }
     }
 
     public boolean isFullscreen() {

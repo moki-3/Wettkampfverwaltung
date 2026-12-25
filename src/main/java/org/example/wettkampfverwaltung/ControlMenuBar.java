@@ -23,7 +23,7 @@ public class ControlMenuBar extends MenuBar {
 
         void importList(); // TODO: Implementieren
 
-        void openScoreboard();
+        void toggleScoreBoard();
 
         void fullScreenViewStage(); // TODO: Implementieren
     }
@@ -48,7 +48,7 @@ public class ControlMenuBar extends MenuBar {
                 item("No Name Kampf einfügen",  handler::insertNoNameFight)
         );
 
-        showViewStage.setOnAction(event -> handler.openScoreboard());
+        showViewStage.setOnAction(event -> handler.toggleScoreBoard());
                 fullScreenViewStage.setOnAction(event -> handler.fullScreenViewStage());
         Menu viewStage = new Menu("ViewStage");
         viewStage.getItems().addAll(

@@ -170,8 +170,8 @@ public class WettkampfManager extends Application {
     * */
     private class ControlHandler implements ControlSidebar.Handler, ControlMenuBar.Handler {
         @Override
-        public void openScoreboard() {
-            scoreboard.open();
+        public void toggleScoreBoard() {
+            scoreboard.toggle();
         }
 
         @Override
